@@ -17,5 +17,10 @@ else
   if [[ -z $ELEMENT_DATA ]]
   then
     echo "I could not find that element in the database."
+  else
+    echo "$ELEMENT_DATA" | while IFS="|" read ATOMIC_NUMBER NAME SYMBOL TYPE MASS MELTING BOILING
+    do
+      echo "The element with atomic number $ATOMIC_NUMBER is $NAME ($SYMBOL). It's a $TYPE, with a mass of $MASS amu. $NAME has a melting point of $MELTING celsius and a boiling point of $BOILING celsius."
+    done
   fi
 fi
